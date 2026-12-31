@@ -1,0 +1,24 @@
+package org.review.kata;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class DailyTemperatures22Test {
+    private DailyTemperatures22 dailyTemp;
+    @BeforeEach
+    void setUp() {
+        dailyTemp = new DailyTemperatures22();
+    }
+
+    @Test
+    void dailyTemperatures() {
+        int[] temperatures = {23, 24, 25, 21, 19, 22, 26, 23};
+        int[] expected = {1, 1, 4, 2, 1, 1, 0, 0};
+
+        int[] result = dailyTemp.dailyTemperature(temperatures);
+
+        assertArrayEquals(expected, result);
+    }
+}
